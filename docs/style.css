@@ -45,6 +45,10 @@
       font-weight: 600;
     }
 
+    .upcoming-shows-banner a {
+        color: #7ec8e3; 
+    }
+    
     .show-dates {
       display: flex;
       justify-content: center;
