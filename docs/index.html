@@ -6,19 +6,133 @@
   <title>Pythagoras of Cascadia &#151; Surviving the Robot Apocalypse</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    /* ── Photo integration styles ── */
+
+    /* 1. Hero photo strip — full-bleed between header and videos */
+    .photo-hero {
+      width: 100%;
+      margin: 2.5rem 0 0;
+      overflow: hidden;
+      position: relative;
+    height: 340px;
+    border-radius: 15px;
+    }
+    .photo-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+      filter: sepia(15%) contrast(1.05);
+    }
+    .photo-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 55%,
+        rgba(0,0,0,0.45) 100%
+      );
+    }
+    .photo-hero-caption {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.5rem;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      z-index: 2;
+      font-style: italic;
+    }
+
+    /* 2. Mirror photo — floats right beside the bio text */
+    .header-content {
+      position: relative;
+    }
+    .photo-mirror-wrap {
+      float: right;
+      margin: 0 0 1.5rem 2rem;
+      shape-outside: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+    }
+    .photo-mirror-wrap img {
+      width: 220px;
+      display: block;
+      border-radius: 15px;
+      box-shadow: -6px 6px 24px rgba(0,0,0,0.35);
+      filter: sepia(10%) brightness(0.97);
+    }
+    .photo-mirror-wrap figcaption {
+      font-size: 0.68rem;
+      text-align: right;
+      margin-top: 0.35rem;
+      opacity: 0.55;
+      font-style: italic;
+      letter-spacing: 0.04em;
+    }
+
+    /* 3. Stage B&W — large editorial strip before Recent Shows */
+    .photo-stage-wrap {
+      width: calc(100% + 0px);
+      margin: 2.5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .photo-stage-wrap img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+      border-radius: 20px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.25);
+    }
+    .photo-stage-label {
+      position: absolute;
+      top: 1rem;
+      left: 1.5rem;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-style: italic;
+    }
+
+    /* Clearfix for float */
+    .header-content::after,
+    .title-section::after {
+      content: '';
+      display: table;
+      clear: both;
+    }
+
+    @media (max-width: 600px) {
+      .photo-mirror-wrap {
+        float: none;
+        margin: 0 auto 1.5rem;
+        text-align: center;
+      }
+      .photo-mirror-wrap img {
+        width: 90%;
+        margin: 0 auto;
+        transform: none;
+      }
+      .photo-hero {
+        height: 200px;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="container">
-    <div class="upcoming-shows-banner"/>
+    <div class="upcoming-shows-banner" style="display: none;"/>
       <h2>🎵 Upcoming Shows</h2>
       <div class="show-dates">
         <div class="show-date">
           <strong>Sunday May 3rd, 2026</strong>
           <span><a href="mailto:lindahargus@yahoo.com">West Seattle House Concert - click to RSVP</a> - doors 4:30, show at 5:00</span>  
-        </div>
-        <div class="show-date" style="display: none;">
-          <strong>Saturday November 8, 2025</strong>
-          <span><a href="https://www.queenannelutheran.org/">Queen Anne Lutheran Church</a> - 7:00pm</span>
         </div>
       </div>
     </div>
@@ -29,12 +143,24 @@
         <div class="title-section">
           <h1>Pythagoras of Cascadia</h1>
           <h2>Surviving the Robot Apocalypse</h2>
+
+          <!-- Mirror/house-concert photo floated into the bio -->
+          <figure class="photo-mirror-wrap">
+            <img src="IMG_5280.jpeg" alt="Performing at a house concert, reflected in a bookcase mirror" />
+            <figcaption>House concert, West Seattle <br/> &copy; Kevin Hyatt</figcaption>
+          </figure>
+
           <p>
             Like troubadours of old, Pythagoras of Cascadia, in his series of evolving, iterating, timely one-man shows "Surviving the Robot Apocalypse," combines storytelling and song to contemplate moments, now and throughout history, when the world changed forever, what people did about it, and how we might come together again today to do the same. Pythagoras roams from prehistoric land formations to ancient cities, from early civilization to his own childhood, from long ago to the urgent present to always. He models his namesake to balance the rational with the irrational and determine what brings people together and what drives them apart. He combines left-brain skills with right-brain sensibilities, numbers with conversations, non-profit work with three decades of experience as a software engineer, all supplemented with — and accompanied by — his prolific and prodigious work as a singer/songwriter. His stories are woven through with original music and reimagined covers, which he not only performs himself but invites his audience to perform as well. Pythagoras of Cascadia aims to heal the world — or at least survive the robots — by joining with others to gather in person, sing together, and tell stories about all we share, that which unites rather than divides or tears apart, how we've overcome before and therefore might again, if only we joyfully listen.
           </p>
         </div>
       </div>
     </header>
+
+    <div class="photo-stage-wrap">
+      <img src="IMG_9369.jpeg" alt="Performing at The Traveling Goat" />
+      <span class="photo-stage-label">The Traveling Goat · April 2026 <br/>&copy; Alicia Goodwin</span>
+    </div>
 
     <section class="media">
       <h3>Videos</h3>
@@ -81,6 +207,9 @@
     <section class="shows">
       <h3>Recent Shows</h3>
       <ul>
+        <li><strong>Sunday May 3rd, 2026</strong>
+        <span>West Seattle House Concert</span>
+        </li>
         <li><strong>April 23, 2026</strong>
           <span><a href="https://www.travelinggoatseattle.com">The Traveling Goat</a></span> 
         </li>
