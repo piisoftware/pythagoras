@@ -6,133 +6,16 @@
   <title>Pythagoras of Cascadia &#151; Surviving the Robot Apocalypse</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <style>
-    /* ── Photo integration styles ── */
-
-    /* 1. Hero photo strip — full-bleed between header and videos */
-    .photo-hero {
-      width: 100%;
-      margin: 2.5rem 0 0;
-      overflow: hidden;
-      position: relative;
-    height: 340px;
-    border-radius: 15px;
-    }
-    .photo-hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 30%;
-      display: block;
-      filter: sepia(15%) contrast(1.05);
-    }
-    .photo-hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        transparent 55%,
-        rgba(0,0,0,0.45) 100%
-      );
-    }
-    .photo-hero-caption {
-      position: absolute;
-      bottom: 1rem;
-      right: 1.5rem;
-      color: rgba(255,255,255,0.75);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      z-index: 2;
-      font-style: italic;
-    }
-
-    /* 2. Mirror photo — floats right beside the bio text */
-    .header-content {
-      position: relative;
-    }
-    .photo-mirror-wrap {
-      float: right;
-      margin: 0 0 1.5rem 2rem;
-      shape-outside: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
-    }
-    .photo-mirror-wrap img {
-      width: 220px;
-      display: block;
-      border-radius: 15px;
-      box-shadow: -6px 6px 24px rgba(0,0,0,0.35);
-      filter: sepia(10%) brightness(0.97);
-    }
-    .photo-mirror-wrap figcaption {
-      font-size: 0.68rem;
-      text-align: right;
-      margin-top: 0.35rem;
-      opacity: 0.55;
-      font-style: italic;
-      letter-spacing: 0.04em;
-    }
-
-    /* 3. Stage B&W — large editorial strip before Recent Shows */
-    .photo-stage-wrap {
-      width: calc(100% + 0px);
-      margin: 2.5rem 0;
-      position: relative;
-      overflow: hidden;
-    }
-    .photo-stage-wrap img {
-      width: 100%;
-      max-height: 420px;
-      object-fit: cover;
-      object-position: center 40%;
-      display: block;
-      border-radius: 20px;
-      box-shadow: 0 4px 30px rgba(0,0,0,0.25);
-    }
-    .photo-stage-label {
-      position: absolute;
-      top: 1rem;
-      left: 1.5rem;
-      color: rgba(255,255,255,0.8);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-style: italic;
-    }
-
-    /* Clearfix for float */
-    .header-content::after,
-    .title-section::after {
-      content: '';
-      display: table;
-      clear: both;
-    }
-
-    @media (max-width: 600px) {
-      .photo-mirror-wrap {
-        float: none;
-        margin: 0 auto 1.5rem;
-        text-align: center;
-      }
-      .photo-mirror-wrap img {
-        width: 90%;
-        margin: 0 auto;
-        transform: none;
-      }
-      .photo-hero {
-        height: 200px;
-      }
-    }
-  </style>
 </head>
 <body>
   <div class="container">
-    <div class="upcoming-shows-banner" style="display: none;"/>
+
+    <div class="upcoming-shows-banner">
       <h2>🎵 Upcoming Shows</h2>
       <div class="show-dates">
         <div class="show-date">
-          <strong>Sunday May 3rd, 2026</strong>
-          <span><a href="mailto:lindahargus@yahoo.com">West Seattle House Concert - click to RSVP</a> - doors 4:30, show at 5:00</span>  
+          <strong>Thursday, July 16, 2026</strong>
+          <span><a href="https://www.travelinggoatseattle.com">The Traveling Goat</a> — 7:30 pm</span>
         </div>
       </div>
     </div>
@@ -144,7 +27,6 @@
           <h1>Pythagoras of Cascadia</h1>
           <h2>Surviving the Robot Apocalypse</h2>
 
-          <!-- Mirror/house-concert photo floated into the bio -->
           <figure class="photo-mirror-wrap">
             <img src="IMG_5280.jpeg" alt="Performing at a house concert, reflected in a bookcase mirror" />
             <figcaption>House concert, West Seattle <br/> &copy; Kevin Hyatt</figcaption>
@@ -170,7 +52,7 @@
           <iframe src="https://www.youtube.com/embed/7aig4lW_qFI" title="The Republic of Venice" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <div class="gallery-item">
-          <div class="media-caption">Couth Buzzard 10/17/25<br/>"Centerfold"</div> 
+          <div class="media-caption">Couth Buzzard 10/17/25<br/>"Centerfold"</div>
           <iframe src="https://youtube.com/embed/1ewJHm5efcs" title="Centerfold" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <div class="gallery-item">
@@ -183,20 +65,20 @@
     <section class="music">
       <h3>Recordings</h3>
       <div class="gallery">
-        <div class="gallery-item">    
+        <div class="gallery-item">
           <div class="media-caption">Plastic</div>
           <audio controls>
             <source src="01_Plastic_032126.mp3" type="audio/mp3" />
           </audio>
         </div>
         <div class="gallery-item">
-          <div class="media-caption">Men of Luggage</div>              
+          <div class="media-caption">Men of Luggage</div>
           <audio controls>
             <source src="20250601_MOL_Remix.mp3" type="audio/mp3" />
           </audio>
         </div>
         <div class="gallery-item">
-          <div class="media-caption">Sailor's Lullaby (DEMO)</div>                        
+          <div class="media-caption">Sailor's Lullaby (DEMO)</div>
           <audio controls>
             <source src="01_SailorsLullaby.mp3" type="audio/mp3" />
           </audio>
@@ -207,26 +89,36 @@
     <section class="shows">
       <h3>Recent Shows</h3>
       <ul>
-        <li><strong>Sunday May 3rd, 2026</strong>
-        <span>West Seattle House Concert</span>
+        <li>
+          <strong>Sunday, May 3, 2026</strong>
+          <span>West Seattle House Concert</span>
+          <span class="show-title" data-show="third-information-crisis">The Third Information Crisis</span>
         </li>
-        <li><strong>April 23, 2026</strong>
-          <span><a href="https://www.travelinggoatseattle.com">The Traveling Goat</a></span> 
+        <li>
+          <strong>April 23, 2026</strong>
+          <span><a href="https://www.travelinggoatseattle.com">The Traveling Goat</a></span>
+          <span class="show-title" data-show="third-information-crisis">The Third Information Crisis</span>
         </li>
         <li>
           <strong>November 8, 2025</strong>
           <span><a href="https://www.queenannelutheran.org/">Queen Anne Lutheran Church</a></span>
-          </li>        
-        <li><strong>October 17, 2025</strong>
-          <span><a href="https://www.couthbuzzard.com">The Couth Buzzard</a></span>
+          <span class="show-title" data-show="flood-show">The Flood Show</span>
         </li>
-        <li><strong>May 23, 2025</strong>
-          <span><a href="https://nwfolklife.org/festival/home.html" target="_blank">54th Annual NW Folklife Festival (<i>Surviving the Robot Apocalypse</i> World Premier)</a></span></li>
+        <li>
+          <strong>October 17, 2025</strong>
+          <span><a href="https://www.couthbuzzard.com">The Couth Buzzard</a></span>
+          <span class="show-title" data-show="iconoclasm">Iconoclasm</span>
+        </li>
+        <li>
+          <strong>May 23, 2025</strong>
+          <span><a href="https://nwfolklife.org/festival/home.html" target="_blank">54th Annual NW Folklife Festival</a></span>
+          <span class="show-title" data-show="world-premiere"><i>Surviving the Robot Apocalypse</i> World Premiere</span>
+        </li>
         <li><a href="https://hugohouse.org/event/rock-lit-art-jet-fuel_2025-01-23/">Richard Hugo House: Rock, Lit, & Art-Jet Fuel (as frontman of Anomalies)</a></li>
         <li><a href="https://kmre.org/programs/chuckanut-radio/">The Chuckanut Radio Hour (with Laurie Frankel, as frontman of The Calculus Affair)</a></li>
       </ul>
     </section>
-    
+
     <section class="press">
       <h3>Press</h3>
       <ul>
@@ -239,5 +131,85 @@
       <p>Contact: <a href="mailto:paul@piisoftware.com">Pythagoras @ piisoftware</a></p>
     </footer>
   </div>
+
+  <!-- Show description modal -->
+  <div class="show-modal" id="show-modal">
+    <strong id="show-modal-title"></strong>
+    <span id="show-modal-body"></span>
+  </div>
+
+  <script>
+    const showDescriptions = {
+      "world-premiere": {
+        title: "World Premiere",
+        body: "The debut of <i>Surviving the Robot Apocalypse</i> at the 54th Annual Northwest Folklife Festival. Pythagoras introduced his framework for understanding our current crises through the lens of history's great upheavals — weaving original songs with stories about the Industrial Revolution, the Republic of Venice, and his own namesake, Pythagoras of Samos. Audiences encountered the show's central question for the first time: if humanity has survived apocalypse before, what does that mean for us now? A raw, electric first outing that announced something genuinely new in the Seattle folk scene."
+      },
+      "iconoclasm": {
+        title: "Iconoclasm",
+        body: "This installment zeroed in on the human impulse to smash what came before — and what grows in the rubble. Drawing on the Byzantine iconoclasts, the Protestant Reformation, and the algorithmic disruption of media and culture, Pythagoras asked: what is sacred enough to protect, and what deserves to be torn down? The show featured performances by <i>The Man Who Used to Hunt Cougars for Bounty</i> and a skit by The Robot Apocalypse Players."
+      },
+      "flood-show": {
+        title: "The Flood Show",
+        body: "This version of <i>Surviving the Robot Apocalypse</i> centered on flood mythology across cultures, from Noah to the indigenous peoples of the Pacific Northwest, from the last ice age to right now. Pythagoras asked the question -- and offered some answers -- of why flood stories stick around so pervasively and what we might do in an age when 100-year climate events are becoming ten-year events and may soon be every-year events."
+      },
+      "third-information-crisis": {
+        title: "The Third Information Crisis",
+        body: "Built around Naomi Alderman's framework of civilization-scale information disruptions, this show traces the arc from the invention of writing to the printing press to the internet. Standing on Alderman's prodigious intellectual shoulders, Pythagoras argues that humans need to adapt to the internet in the same way that humans once adapted to writing and the printing press, and that the first step in that process is to understand what the internet actually is."
+      }
+    };
+
+    const modal = document.getElementById('show-modal');
+    const modalTitle = document.getElementById('show-modal-title');
+    const modalBody = document.getElementById('show-modal-body');
+    let hideTimeout = null;
+
+    function showModal(el, key) {
+      clearTimeout(hideTimeout);
+      const desc = showDescriptions[key];
+      if (!desc) return;
+      modalTitle.textContent = desc.title;
+      modalBody.innerHTML = desc.body;
+
+      // Position near the element
+      const rect = el.getBoundingClientRect();
+      const scrollY = window.scrollY || window.pageYOffset;
+      const scrollX = window.scrollX || window.pageXOffset;
+
+      modal.style.display = 'block';
+      modal.classList.add('visible');
+
+      // After brief paint, check if it fits below or above
+      requestAnimationFrame(() => {
+        const mh = modal.offsetHeight;
+        const mw = modal.offsetWidth;
+        // Go full left in viewport
+        const left = 16;
+        const top = (window.innerHeight - modal.offsetHeight) / 2;
+        // Below the hovered element; flip above if not enough room
+        //let top = rect.bottom + 8;
+        //if (rect.bottom + mh + 16 > window.innerHeight) {
+        //  top = rect.top - mh - 8;
+        //}
+
+        modal.style.top = top + 'px';
+        modal.style.left = left + 'px';
+      });
+    }
+
+    function scheduleHide() {
+      hideTimeout = setTimeout(() => {
+        modal.classList.remove('visible');
+        modal.style.display = 'none';
+      }, 120);
+    }
+
+    document.querySelectorAll('.show-title').forEach(el => {
+      el.addEventListener('mouseenter', () => showModal(el, el.dataset.show));
+      el.addEventListener('mouseleave', scheduleHide);
+    });
+
+    modal.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+    modal.addEventListener('mouseleave', scheduleHide);
+  </script>
 </body>
 </html>
