@@ -10,14 +10,54 @@
 <body>
   <div class="container">
 
-    <div class="upcoming-shows-banner">
-      <h2>🎵 Upcoming Shows</h2>
-      <div class="show-dates">
-        <div class="show-date">
-          <strong>Thursday, July 16, 2026</strong>
-          <span><a href="https://www.travelinggoatseattle.com">The Traveling Goat</a> — 7:30 pm</span>
+    <!--
+      ── SHOW DATA ──────────────────────────────────────────────
+      Add every show here (past or future) as a .show-entry.
+      JS sorts these into "Upcoming Shows" (top banner) or
+      "Recent Shows" based on whether data-date has passed.
+
+        data-date        required, format YYYY-MM-DD (sorting/bucketing)
+        data-label        how the date is displayed, e.g. "Sunday, May 3, 2026"
+                           (defaults to data-date if omitted)
+        data-time          optional, only shown in the Upcoming banner
+                            e.g. "7:30 pm"
+        data-hide-date      optional "true" — hides the date label in the
+                            Recent Shows list (for older press-style entries
+                            where the date isn't the point)
+        data-show-key      optional — key into the showDescriptions object
+                            below, adds the hover-modal "show title" tag
+        data-show-title    required if data-show-key is set — the display
+                            text for that tag (HTML allowed, e.g. <i>)
+
+      Inner HTML is the venue/link/description shown next to the date.
+    -->
+    <div id="show-data" style="display:none" aria-hidden="true">
+      <div class="show-entry" data-date="2026-08-22" data-time="4:30 pm" data-show-key="q-and-ss-2">
+        <a href="mailto:jennieshortridge@gmail.com">Queen Anne House Concert (click to RSVP)</a>
         </div>
+      <div class="show-entry" data-date="2026-07-16" data-show-key="q-and-ss-1">
+        <a href="https://www.travelinggoatseattle.com">The Traveling Goat</a>
+      </div>        
+      <div class="show-entry" data-date="2026-05-03" data-label="Sunday, May 3, 2026" data-show-key="third-information-crisis">
+        West Seattle House Concert
       </div>
+      <div class="show-entry" data-date="2026-04-23" data-label="April 23, 2026" data-show-key="third-information-crisis">
+        <a href="https://www.travelinggoatseattle.com">The Traveling Goat</a>
+      </div>
+      <div class="show-entry" data-date="2025-11-08" data-label="November 8, 2025" data-show-key="flood-show">
+        <a href="https://www.queenannelutheran.org/">Queen Anne Lutheran Church</a>
+      </div>
+      <div class="show-entry" data-date="2025-10-17" data-label="October 17, 2025" data-show-key="iconoclasm">
+        <a href="https://www.couthbuzzard.com">The Couth Buzzard</a>
+      </div>
+      <div class="show-entry" data-date="2025-05-23" data-label="May 23, 2025" data-show-key="world-premiere" data-show-title="<i>Surviving the Robot Apocalypse</i> World Premiere">
+        <a href="https://nwfolklife.org/festival/home.html" target="_blank">54th Annual NW Folklife Festival</a>
+      </div>    
+    </div>
+
+    <div class="upcoming-shows-banner" style="display:none;">
+      <h2>🎵 Upcoming Shows</h2>
+      <div class="show-dates"></div>
     </div>
 
     <header>
@@ -88,35 +128,7 @@
 
     <section class="shows">
       <h3>Recent Shows</h3>
-      <ul>
-        <li>
-          <strong>Sunday, May 3, 2026</strong>
-          <span>West Seattle House Concert</span>
-          <span class="show-title" data-show="third-information-crisis">The Third Information Crisis</span>
-        </li>
-        <li>
-          <strong>April 23, 2026</strong>
-          <span><a href="https://www.travelinggoatseattle.com">The Traveling Goat</a></span>
-          <span class="show-title" data-show="third-information-crisis">The Third Information Crisis</span>
-        </li>
-        <li>
-          <strong>November 8, 2025</strong>
-          <span><a href="https://www.queenannelutheran.org/">Queen Anne Lutheran Church</a></span>
-          <span class="show-title" data-show="flood-show">The Flood Show</span>
-        </li>
-        <li>
-          <strong>October 17, 2025</strong>
-          <span><a href="https://www.couthbuzzard.com">The Couth Buzzard</a></span>
-          <span class="show-title" data-show="iconoclasm">Iconoclasm</span>
-        </li>
-        <li>
-          <strong>May 23, 2025</strong>
-          <span><a href="https://nwfolklife.org/festival/home.html" target="_blank">54th Annual NW Folklife Festival</a></span>
-          <span class="show-title" data-show="world-premiere"><i>Surviving the Robot Apocalypse</i> World Premiere</span>
-        </li>
-        <li><a href="https://hugohouse.org/event/rock-lit-art-jet-fuel_2025-01-23/">Richard Hugo House: Rock, Lit, & Art-Jet Fuel (as frontman of Anomalies)</a></li>
-        <li><a href="https://kmre.org/programs/chuckanut-radio/">The Chuckanut Radio Hour (with Laurie Frankel, as frontman of The Calculus Affair)</a></li>
-      </ul>
+      <ul class="recent-shows-list"></ul>
     </section>
 
     <section class="press">
@@ -155,7 +167,15 @@
       "third-information-crisis": {
         title: "The Third Information Crisis",
         body: "Built around Naomi Alderman's framework of civilization-scale information disruptions, this show traces the arc from the invention of writing to the printing press to the internet. Standing on Alderman's prodigious intellectual shoulders, Pythagoras argues that humans need to adapt to the internet in the same way that humans once adapted to writing and the printing press, and that the first step in that process is to understand what the internet actually is."
-      }
+    },
+    "q-and-ss-1": {
+        title: "Questions & Short Stories, Vol I",
+        body: "Stories about the Model T, Writing Silly Love Songs, and the time Kurt Vonnegut went to hell, amongst many others."
+    },
+    "q-and-ss-2": {
+        title: "Questions & Short Stories, Vol II",
+        body: "Stories about Company Towns, the Timber Industry in Seattle, and the infinite AI loop that seems to be entrapping the intelligentsia, amongst many others."
+    },    
     };
 
     const modal = document.getElementById('show-modal');
@@ -170,27 +190,12 @@
       modalTitle.textContent = desc.title;
       modalBody.innerHTML = desc.body;
 
-      // Position near the element
-      const rect = el.getBoundingClientRect();
-      const scrollY = window.scrollY || window.pageYOffset;
-      const scrollX = window.scrollX || window.pageXOffset;
-
       modal.style.display = 'block';
       modal.classList.add('visible');
 
-      // After brief paint, check if it fits below or above
       requestAnimationFrame(() => {
-        const mh = modal.offsetHeight;
-        const mw = modal.offsetWidth;
-        // Go full left in viewport
         const left = 16;
         const top = (window.innerHeight - modal.offsetHeight) / 2;
-        // Below the hovered element; flip above if not enough room
-        //let top = rect.bottom + 8;
-        //if (rect.bottom + mh + 16 > window.innerHeight) {
-        //  top = rect.top - mh - 8;
-        //}
-
         modal.style.top = top + 'px';
         modal.style.left = left + 'px';
       });
@@ -203,13 +208,100 @@
       }, 120);
     }
 
-    document.querySelectorAll('.show-title').forEach(el => {
-      el.addEventListener('mouseenter', () => showModal(el, el.dataset.show));
-      el.addEventListener('mouseleave', scheduleHide);
-    });
+    function attachShowTitleListeners(root) {
+      root.querySelectorAll('.show-title').forEach(el => {
+        el.addEventListener('mouseenter', () => showModal(el, el.dataset.show));
+        el.addEventListener('mouseleave', scheduleHide);
+      });
+    }
 
+    function formatShowDate(dateStr) {
+        const date = new Date(dateStr + 'T00:00:00');
+
+        const weekday = date.toLocaleDateString('en-US', { weekday: 'long' });
+        const month = date.toLocaleDateString('en-US', { month: 'long' });
+        const day = date.getDate();
+        const year = date.getFullYear();
+        
+        const suffix = (n) => {
+            if (n % 10 === 1 && n % 100 !== 11) return 'st';
+            if (n % 10 === 2 && n % 100 !== 12) return 'nd';
+            if (n % 10 === 3 && n % 100 !== 13) return 'rd';
+            return 'th';
+        };
+
+        return `${weekday}, ${month} ${day}${suffix(day)}, ${year}`;
+    }
+    
     modal.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
     modal.addEventListener('mouseleave', scheduleHide);
+
+    // ── Sort shows into Upcoming vs Recent ──────────────────────
+    function renderShows() {
+      const entries = Array.from(document.querySelectorAll('#show-data .show-entry')).map(el => ({
+        date: el.dataset.date,
+        label: el.dataset.label || formatShowDate(el.dataset.date),
+        time: el.dataset.time || '',
+        hideDate: el.dataset.hideDate === 'true',
+        showKey: el.dataset.showKey || '',
+        showTitle: el.dataset.showTitle || '',
+        html: el.innerHTML.trim()
+      }));
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const upcoming = [];
+      const past = [];
+
+      entries.forEach(entry => {
+          if (!entry.showTitle) {
+              desc = showDescriptions[entry.showKey]
+              if (desc) {
+                  entry.showTitle = desc.title
+              }
+          }
+          entry._sortDate = new Date(entry.date + 'T00:00:00');
+          (entry._sortDate >= today ? upcoming : past).push(entry);
+      });
+
+      upcoming.sort((a, b) => a._sortDate - b._sortDate);
+      past.sort((a, b) => b._sortDate - a._sortDate);
+
+      const showTitleTag = entry => entry.showKey
+        ? `<span class="show-title" data-show="${entry.showKey}">${entry.showTitle}</span>`
+        : '';
+
+      const banner = document.querySelector('.upcoming-shows-banner');
+      const showDates = banner.querySelector('.show-dates');
+
+      if (upcoming.length) {
+        showDates.innerHTML = upcoming.map(entry => `
+          <div class="show-date">
+            <strong>${entry.label}</strong>
+            <span>${entry.html}${entry.time ? ' — ' + entry.time : ''}</span>
+            ${showTitleTag(entry)}
+          </div>
+        `).join('');
+        banner.style.display = '';
+      } else {
+        banner.style.display = 'none';
+      }
+
+      const recentList = document.querySelector('.recent-shows-list');
+      recentList.innerHTML = past.map(entry => `
+        <li>
+          ${entry.hideDate ? '' : `<strong>${entry.label}</strong>`}
+          <span>${entry.html}</span>
+          ${showTitleTag(entry)}
+        </li>
+      `).join('');
+
+      attachShowTitleListeners(banner);
+      attachShowTitleListeners(recentList);
+    }
+
+    renderShows();
   </script>
 </body>
 </html>
