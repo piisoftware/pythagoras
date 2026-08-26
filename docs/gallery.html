@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pythagoras of Cascadia &#151; Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    .gallery-page-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-page-grid .photo-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .gallery-page-grid img {
+      width: 100%;
+      border-radius: 12px;
+      border: 2px solid #d0d7de;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 3 / 4;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery-page-grid img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 24px rgba(44, 95, 141, 0.25);
+    }
+
+    /* Featured / wide photo spans full width */
+    .photo-item.featured {
+      grid-column: 1 / -1;
+    }
+
+    .photo-item.featured img {
+      aspect-ratio: 4 / 3;
+      object-position: center 30%;
+    }
+
+    .photo-caption {
+      font-size: 0.82rem;
+      color: #6a6a6a;
+      font-style: italic;
+      text-align: center;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.8;
+      background: none;
+      border: none;
+    }
+
+    .lightbox-close:hover {
+      opacity: 1;
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      color: #2c5f8d;
+      font-weight: 500;
+    }
+
+    .nav-back:hover {
+      color: #1a3a52;
+      text-decoration: underline;
+    }
+
+    .show-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .show-header h4 {
+      font-size: 1rem;
+      color: #5a7a99;
+      font-weight: 400;
+      font-style: italic;
+      margin-top: 0.25rem;
+    }
+
+    @media (max-width: 600px) {
+      .gallery-page-grid {
+        grid-template-columns: 1fr;
+      }
+      .photo-item.featured img {
+        aspect-ratio: 3 / 4;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <a href="index.html" class="nav-back">← Back to EPK</a>
+
+    <header>
+      <div style="padding: 0;">
+        <h1 style="font-size:2.5rem;font-weight:700;background:linear-gradient(135deg,#2c5f8d 0%,#1a3a52 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.25rem;">Gallery</h1>
+        <p style="color:#5a7a99;font-style:italic;font-size:1.1rem;">Pythagoras of Cascadia — <em>Surviving the Robot Apocalypse</em></p>
+      </div>
+    </header>
+
+    <section>
+      <div class="show-header">
+        <h3>House Concert — West Seattle</h3>
+        <h4>August 22, 2026 &middot; Questions and Short Stories, Vol II</h4>
+      </div>
+
+      <div class="gallery-page-grid">
+
+        <div class="photo-item featured">
+          <img src="PXL_20260823_002024363.jpg" alt="Performing at the West Seattle house concert" data-lightbox />
+          <p class="photo-caption">You What? &copy; Susan Frankel</p>
+        </div>
+
+        <div class="photo-item">
+          <img src="PXL_20260823_002203703.jpg" alt="Storytelling at the mic" data-lightbox />
+          <p class="photo-caption">Choose Your Own Adventure &copy; Susan Frankel</p>
+        </div>
+
+        <div class="photo-item">
+          <img src="PXL_20260823_011958917.jpg" alt="Close up at the mic" data-lightbox />
+          <p class="photo-caption">Leaning in &copy; Susan Frankel</p>
+        </div>
+
+        <div class="photo-item">
+          <img src="PXL_20260823_012001355.jpg" alt="Performing with guitar and mic, setlist on stand" data-lightbox />
+          <p class="photo-caption">Jimothy! &copy; Susan Frankel</p>
+        </div>
+
+        <div class="photo-item">
+          <img src="PXL_20260823_020841722.TS-000.jpg" alt="With partner after the show" data-lightbox />
+          <p class="photo-caption">My more famous better half &copy; Susan Frankel</p>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>Contact: <a href="mailto:paul@piisoftware.com">Pythagoras @ piisoftware</a></p>
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    document.querySelectorAll('[data-lightbox]').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
